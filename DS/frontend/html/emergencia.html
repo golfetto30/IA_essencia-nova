@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emergência | Essência Nova</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    background: #F4EBDD;
+    color: #333;
+}
+
+.sidebar {
+    width: 240px;
+    min-height: 100vh;
+    background: #B99AD9;
+    padding: 30px 20px;
+    color: white;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.sublogo {
+    font-size: 12px;
+    margin-bottom: 40px;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 14px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: rgba(255,255,255,0.25);
+}
+
+main {
+    flex: 1;
+    padding: 35px;
+}
+
+header {
+    margin-bottom: 28px;
+}
+
+header h1 {
+    color: #61477B;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #777;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.emergency-banner {
+    background: #F8E8E5;
+    border-left: 6px solid #D97979;
+}
+
+.emergency-banner h2 {
+    color: #A94F4F;
+    margin-bottom: 12px;
+}
+
+.emergency-button {
+    background: #C85E5E;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 16px 28px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.emergency-button:hover {
+    background: #AD4848;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.card h2 {
+    color: #61477B;
+    margin-bottom: 15px;
+    font-size: 19px;
+}
+
+.info {
+    background: #F4EBDD;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 12px;
+}
+
+.green {
+    background: #E5F3E8;
+}
+
+.contact {
+    padding: 13px;
+    border-bottom: 1px solid #eee;
+}
+
+.contact:last-child {
+    border-bottom: none;
+}
+
+.small-button {
+    background: #B99AD9;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.notice {
+    color: #777;
+    font-size: 13px;
+    margin-top: 14px;
+    line-height: 1.5;
+}
+
+@media (max-width: 800px) {
+    body {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">Essência Nova</div>
+    <div class="sublogo">Trânsito Inteligente</div>
+
+    <a href="index.html">⌂ Início</a>
+    <a href="mapa.html">⌖ Mapa e Rotas</a>
+    <a href="alertas.html">⚠ Alertas</a>
+    <a href="emergencia.html" class="active">✚ Emergência</a>
+    <a href="usuarios.html">♙ Usuários</a>
+<a href="viagens.html">◷ Viagens</a>
+    <a href="#">↪ Sair</a>
+</aside>
+
+<main>
+
+<header>
+    <h1>Modo Emergência Inteligente</h1>
+    <p>Mais informação e apoio em situações inesperadas no trânsito.</p>
+</header>
+
+<section class="card emergency-banner">
+    <h2>Precisa de ajuda?</h2>
+    <p>
+        Em uma situação de emergência, procure um local seguro
+        e acione os serviços oficiais de atendimento.
+    </p>
+
+    <button class="emergency-button" onclick="confirmarEmergencia()">
+        Ativar modo de emergência
+    </button>
+
+    <p class="notice">
+        Esta é uma demonstração do sistema. O botão ainda não envia
+        chamados nem mensagens para contatos.
+    </p>
+</section>
+
+<div class="grid">
+
+    <section class="card">
+        <h2>Possível ocorrência</h2>
+        <p>O sistema poderá identificar sinais de uma possível ocorrência
+        e solicitar a confirmação do usuário.</p>
+
+        <div class="info">
+            <strong>Status:</strong>
+            <span id="status">Nenhuma ocorrência identificada.</span>
+        </div>
+
+        <button class="small-button" onclick="simularOcorrencia()">
+            Simular confirmação
+        </button>
+    </section>
+
+    <section class="card">
+        <h2>Localização da ocorrência</h2>
+        <div class="info green">
+            <strong>Localização:</strong>
+            <p id="localizacao">Aguardando integração com o GPS.</p>
+        </div>
+
+        <p class="notice">
+            Futuramente, a localização poderá ser compartilhada
+            com os contatos autorizados pelo usuário.
+        </p>
+    </section>
+
+    <section class="card">
+        <h2>Contatos de confiança</h2>
+
+        <div class="contact">
+            <strong>Contato principal</strong>
+            <p>Cadastro ainda não integrado.</p>
+        </div>
+
+        <div class="contact">
+            <strong>Contato secundário</strong>
+            <p>Cadastro ainda não integrado.</p>
+        </div>
+
+        <button class="small-button" onclick="alert('Cadastro de contatos será integrado futuramente.')">
+            Gerenciar contatos
+        </button>
+    </section>
+
+    <section class="card">
+        <h2>Orientações de segurança</h2>
+
+        <div class="info">
+            <strong>1.</strong> Mantenha a calma e procure um local seguro.
+        </div>
+
+        <div class="info">
+            <strong>2.</strong> Evite permanecer em áreas de risco.
+        </div>
+
+        <div class="info">
+            <strong>3.</strong> Em caso de emergência, procure os serviços
+            oficiais de atendimento.
+        </div>
+    </section>
+
+</div>
+
+</main>
+
+<script>
+function confirmarEmergencia() {
+    const confirmar = confirm(
+        "Esta é uma demonstração. Deseja visualizar o modo de emergência?"
+    );
+
+    if (confirmar) {
+        document.getElementById("status").textContent =
+            "Modo de emergência demonstrativo ativado.";
+
+        alert("Demonstração ativada. Nenhum chamado real foi enviado.");
+    }
+}
+
+function simularOcorrencia() {
+    document.getElementById("status").textContent =
+        "Ocorrência simulada aguardando confirmação.";
+}
+</script>
+
+</body>
+</html>

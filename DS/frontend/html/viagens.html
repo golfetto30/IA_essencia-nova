@@ -1,0 +1,436 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Viagens | Essência Nova</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    background: #F4EBDD;
+    color: #333;
+}
+
+.sidebar {
+    width: 240px;
+    min-height: 100vh;
+    background: #B99AD9;
+    padding: 30px 20px;
+    color: white;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.sublogo {
+    font-size: 12px;
+    margin-bottom: 40px;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 14px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: rgba(255,255,255,0.25);
+}
+
+main {
+    flex: 1;
+    padding: 35px;
+    min-width: 0;
+}
+
+header {
+    margin-bottom: 28px;
+}
+
+header h1 {
+    color: #61477B;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #777;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.card h2 {
+    color: #61477B;
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.campo label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #555;
+}
+
+.campo input,
+.campo select {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    outline: none;
+    background: white;
+    width: 100%;
+}
+
+.campo input:focus,
+.campo select:focus {
+    border-color: #B99AD9;
+}
+
+.botao {
+    background: #B99AD9;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 20px;
+    cursor: pointer;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+.botao:hover {
+    background: #9876BC;
+}
+
+.tabela-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+th, td {
+    text-align: left;
+    padding: 14px 10px;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+th {
+    color: #61477B;
+    background: #F7F2FA;
+}
+
+.status {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    background: #E5F3E8;
+    color: #427A52;
+}
+
+.aviso {
+    color: #777;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.resumo {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.resumo-item {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.resumo-item p {
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.resumo-item h3 {
+    color: #61477B;
+    font-size: 24px;
+}
+
+@media (max-width: 800px) {
+    body {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+
+    main {
+        padding: 20px;
+    }
+
+    .form-grid,
+    .resumo {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">Essência Nova</div>
+    <div class="sublogo">Trânsito Inteligente</div>
+
+    <a href="index.html">⌂ Início</a>
+    <a href="mapa.html">⌖ Mapa e Rotas</a>
+    <a href="alertas.html">⚠ Alertas</a>
+    <a href="emergencia.html">✚ Emergência</a>
+    <a href="usuarios.html">♙ Usuários</a>
+    <a href="viagens.html" class="active">◷ Viagens</a>
+    <a href="#">↪ Sair</a>
+</aside>
+
+<main>
+
+<header>
+    <h1>Histórico de Viagens</h1>
+    <p>Acompanhe e organize os registros de deslocamento.</p>
+</header>
+
+<section class="resumo">
+    <div class="resumo-item">
+        <p>Total de viagens nesta demonstração</p>
+        <h3 id="totalViagens">0</h3>
+    </div>
+
+    <div class="resumo-item">
+        <p>Viagens concluídas</p>
+        <h3 id="concluidas">0</h3>
+    </div>
+
+    <div class="resumo-item">
+        <p>Em andamento</p>
+        <h3 id="andamento">0</h3>
+    </div>
+</section>
+
+<section class="card">
+    <h2>Registrar nova viagem</h2>
+
+    <form id="formViagem">
+        <div class="form-grid">
+
+            <div class="campo">
+                <label for="origem">Origem</label>
+                <input type="text" id="origem" placeholder="Local de saída" required>
+            </div>
+
+            <div class="campo">
+                <label for="destino">Destino</label>
+                <input type="text" id="destino" placeholder="Local de chegada" required>
+            </div>
+
+            <div class="campo">
+                <label for="transporte">Tipo de transporte</label>
+                <select id="transporte" required>
+                    <option value="">Selecione</option>
+                    <option>Carro</option>
+                    <option>Motocicleta</option>
+                    <option>Bicicleta</option>
+                    <option>A pé</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="data">Data da viagem</label>
+                <input type="date" id="data" required>
+            </div>
+
+            <div class="campo">
+                <label for="distancia">Distância (km)</label>
+                <input type="number" id="distancia" min="0" step="0.1" placeholder="Ex.: 12.5" required>
+            </div>
+
+            <div class="campo">
+                <label for="tempo">Tempo estimado (minutos)</label>
+                <input type="number" id="tempo" min="1" placeholder="Ex.: 30" required>
+            </div>
+
+            <div class="campo">
+                <label for="situacao">Situação</label>
+                <select id="situacao" required>
+                    <option value="Em andamento">Em andamento</option>
+                    <option value="Concluída">Concluída</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button type="submit" class="botao">Adicionar viagem</button>
+    </form>
+
+    <p class="aviso">
+        Demonstração: os registros são temporários e ainda não são
+        armazenados no banco de dados.
+    </p>
+</section>
+
+<section class="card">
+    <h2>Viagens registradas nesta demonstração</h2>
+
+    <div class="tabela-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Origem</th>
+                    <th>Destino</th>
+                    <th>Transporte</th>
+                    <th>Data</th>
+                    <th>Distância</th>
+                    <th>Tempo</th>
+                    <th>Situação</th>
+                </tr>
+            </thead>
+
+            <tbody id="listaViagens">
+                <tr id="vazio">
+                    <td colspan="7">Nenhuma viagem registrada nesta demonstração.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+</main>
+
+<script>
+const form = document.getElementById("formViagem");
+const lista = document.getElementById("listaViagens");
+
+function atualizarResumo() {
+    const linhas = lista.querySelectorAll("tr:not(#vazio)");
+    const total = linhas.length;
+
+    let concluidas = 0;
+    let andamento = 0;
+
+    linhas.forEach(function(linha) {
+        const situacao = linha.dataset.situacao;
+
+        if (situacao === "Concluída") {
+            concluidas++;
+        } else if (situacao === "Em andamento") {
+            andamento++;
+        }
+    });
+
+    document.getElementById("totalViagens").textContent = total;
+    document.getElementById("concluidas").textContent = concluidas;
+    document.getElementById("andamento").textContent = andamento;
+}
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const origem = document.getElementById("origem").value.trim();
+    const destino = document.getElementById("destino").value.trim();
+    const transporte = document.getElementById("transporte").value;
+    const data = document.getElementById("data").value;
+    const distancia = document.getElementById("distancia").value;
+    const tempo = document.getElementById("tempo").value;
+    const situacao = document.getElementById("situacao").value;
+
+    if (!origem || !destino || !transporte || !data ||
+        !distancia || !tempo) {
+        alert("Preencha todos os campos.");
+        return;
+    }
+
+    if (Number(distancia) <= 0 || Number(tempo) <= 0) {
+        alert("Informe valores maiores que zero para distância e tempo.");
+        return;
+    }
+
+    const vazio = document.getElementById("vazio");
+    if (vazio) {
+        vazio.remove();
+    }
+
+    const linha = document.createElement("tr");
+    linha.dataset.situacao = situacao;
+
+    const valores = [
+        origem,
+        destino,
+        transporte,
+        data.split("-").reverse().join("/"),
+        Number(distancia).toLocaleString("pt-BR") + " km",
+        tempo + " min"
+    ];
+
+    valores.forEach(function(valor) {
+        const celula = document.createElement("td");
+        celula.textContent = valor;
+        linha.appendChild(celula);
+    });
+
+    const celulaStatus = document.createElement("td");
+    const etiqueta = document.createElement("span");
+    etiqueta.className = "status";
+    etiqueta.textContent = situacao;
+    celulaStatus.appendChild(etiqueta);
+    linha.appendChild(celulaStatus);
+
+    lista.appendChild(linha);
+
+    form.reset();
+    atualizarResumo();
+
+    alert("Viagem adicionada à demonstração!");
+});
+</script>
+
+</body>
+</html>

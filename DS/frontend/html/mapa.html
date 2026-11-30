@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa e Rotas | Essência Nova</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f8f6fa;
+      color: #40394a;
+    }
+
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 245px;
+      background: #b99ad9;
+      padding: 30px 20px;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: bold;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      margin: 5px 0 45px;
+    }
+
+    .menu a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      padding: 14px;
+      margin-bottom: 9px;
+      border-radius: 10px;
+    }
+
+    .menu a:hover,
+    .menu a.active {
+      background: rgba(255,255,255,0.25);
+    }
+
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 30px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .status {
+      background: #d9f1df;
+      color: #39734b;
+      padding: 10px 15px;
+      border-radius: 20px;
+      font-size: 13px;
+    }
+
+    .heading {
+      margin-bottom: 25px;
+    }
+
+    .heading h1 {
+      font-size: 27px;
+      margin-bottom: 8px;
+    }
+
+    .heading p {
+      color: #82778b;
+    }
+
+    .panel {
+      background: white;
+      padding: 25px;
+      border-radius: 16px;
+      margin-bottom: 22px;
+      box-shadow: 0 3px 15px rgba(70,50,90,0.05);
+    }
+
+    .panel h2 {
+      font-size: 19px;
+      margin-bottom: 20px;
+    }
+
+    .fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 9px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #e7dfed;
+      border-radius: 10px;
+      outline: none;
+      background: white;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: #b99ad9;
+    }
+
+    .button {
+      margin-top: 20px;
+      padding: 13px 22px;
+      background: #b99ad9;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .button:hover {
+      background: #a783cc;
+    }
+
+    .map {
+      height: 310px;
+      border: 2px dashed #b6d7bd;
+      background: #e8f4e9;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #65866b;
+      padding: 20px;
+    }
+
+    .route-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .info {
+      background: #f4ebdd;
+      padding: 18px;
+      border-radius: 12px;
+    }
+
+    .info strong {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .footer {
+      text-align: center;
+      color: #a49aaa;
+      font-size: 12px;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 750px) {
+      .layout {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+      }
+
+      .subtitle {
+        margin-bottom: 20px;
+      }
+
+      .menu {
+        display: flex;
+        flex-wrap: wrap;
+      }
+
+      .menu a {
+        padding: 10px;
+      }
+
+      .fields,
+      .route-info {
+        grid-template-columns: 1fr;
+      }
+
+      .main {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="logo">Essência Nova</div>
+      <div class="subtitle">Trânsito Inteligente</div>
+
+      <nav class="menu">
+        <a href="index.html">⌂ Início</a>
+        <a href="mapa.html" class="active">⌖ Mapa e Rotas</a>
+        <a href="alertas.html">⚠ Alertas</a>
+        <a href="emergencia.html">✚ Emergência</a>
+        <a href="usuarios.html">♙ Usuários</a>
+        <a href="viagens.html">◷ Viagens</a>
+        <a href="#">↪ Sair</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+
+      <header class="topbar">
+        <h3>Essência Nova</h3>
+        <div class="status">● Sistema disponível</div>
+      </header>
+
+      <section class="heading">
+        <h1>Mapa e Rotas</h1>
+        <p>Planeje seu percurso e acompanhe informações de segurança.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Planejar percurso</h2>
+
+        <div class="fields">
+          <div class="field">
+            <label for="origem">Local de origem</label>
+            <input id="origem" type="text"
+              placeholder="Digite o local de saída">
+          </div>
+
+          <div class="field">
+            <label for="destino">Destino</label>
+            <input id="destino" type="text"
+              placeholder="Digite seu destino">
+          </div>
+
+          <div class="field">
+            <label for="transporte">Tipo de transporte</label>
+            <select id="transporte">
+              <option value="">Selecione</option>
+              <option>Carro</option>
+              <option>Motocicleta</option>
+              <option>Bicicleta</option>
+              <option>A pé</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="button" onclick="planejarRota()">
+          Planejar rota
+        </button>
+      </section>
+
+      <section class="panel">
+        <h2>Visualização do mapa</h2>
+
+        <div class="map">
+          O mapa será integrado nesta área
+          quando conectarmos o serviço de mapas.
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Informações do percurso</h2>
+
+        <div class="route-info">
+          <div class="info">
+            <strong>Origem e destino</strong>
+            <span id="resumo">Nenhuma rota planejada.</span>
+          </div>
+
+          <div class="info">
+            <strong>Transporte escolhido</strong>
+            <span id="modalidade">Não selecionado.</span>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        Essência Nova © 2026 · Mobilidade com segurança
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    function planejarRota() {
+      const origem = document.getElementById("origem").value.trim();
+      const destino = document.getElementById("destino").value.trim();
+      const transporte = document.getElementById("transporte").value;
+
+      if (!origem || !destino || !transporte) {
+        alert("Preencha a origem, o destino e o transporte.");
+        return;
+      }
+
+      document.getElementById("resumo").textContent =
+        origem + " → " + destino;
+
+      document.getElementById("modalidade").textContent =
+        transporte;
+    }
+  </script>
+</body>
+</html>

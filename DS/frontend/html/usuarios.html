@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Usuários | Essência Nova</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    background: #F4EBDD;
+    color: #333;
+}
+
+.sidebar {
+    width: 240px;
+    min-height: 100vh;
+    background: #B99AD9;
+    padding: 30px 20px;
+    color: white;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.sublogo {
+    font-size: 12px;
+    margin-bottom: 40px;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 14px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: rgba(255,255,255,0.25);
+}
+
+main {
+    flex: 1;
+    padding: 35px;
+}
+
+header {
+    margin-bottom: 28px;
+}
+
+header h1 {
+    color: #61477B;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #777;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.card h2 {
+    color: #61477B;
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.campo label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #555;
+}
+
+.campo input,
+.campo select {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    outline: none;
+    background: white;
+}
+
+.campo input:focus,
+.campo select:focus {
+    border-color: #B99AD9;
+}
+
+.botao {
+    background: #B99AD9;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 20px;
+    cursor: pointer;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+.botao:hover {
+    background: #9876BC;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    text-align: left;
+    padding: 14px 10px;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+th {
+    color: #61477B;
+    background: #F7F2FA;
+}
+
+.status {
+    background: #E5F3E8;
+    color: #427A52;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.aviso {
+    color: #777;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+@media (max-width: 800px) {
+    body {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+
+    main {
+        padding: 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        overflow-x: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">Essência Nova</div>
+    <div class="sublogo">Trânsito Inteligente</div>
+
+    <a href="index.html">⌂ Início</a>
+    <a href="mapa.html">⌖ Mapa e Rotas</a>
+    <a href="alertas.html">⚠ Alertas</a>
+    <a href="emergencia.html">✚ Emergência</a>
+    <a href="usuarios.html" class="active">♙ Usuários</a>
+    <a href="viagens.html">◷ Viagens</a>
+    <a href="#">↪ Sair</a>
+</aside>
+
+<main>
+
+<header>
+    <h1>Gerenciamento de Usuários</h1>
+    <p>Cadastro e organização dos usuários do Essência Nova.</p>
+</header>
+
+<section class="card">
+    <h2>Cadastrar novo usuário</h2>
+
+    <form id="formUsuario">
+        <div class="form-grid">
+
+            <div class="campo">
+                <label for="nome">Nome completo</label>
+                <input type="text" id="nome" placeholder="Digite o nome" required>
+            </div>
+
+            <div class="campo">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" placeholder="Digite o e-mail" required>
+            </div>
+
+            <div class="campo">
+                <label for="tipo">Tipo de usuário</label>
+                <select id="tipo" required>
+                    <option value="">Selecione</option>
+                    <option>Motorista</option>
+                    <option>Motociclista</option>
+                    <option>Ciclista</option>
+                    <option>Passageiro</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="status">Status</label>
+                <select id="status" required>
+                    <option value="Ativo">Ativo</option>
+                    <option value="Inativo">Inativo</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button type="submit" class="botao">Cadastrar usuário</button>
+    </form>
+
+    <p class="aviso">
+        Demonstração: os cadastros ficam apenas nesta página e não são
+        salvos no banco de dados.
+    </p>
+</section>
+
+<section class="card">
+    <h2>Usuários cadastrados nesta demonstração</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>E-mail</th>
+                <th>Tipo</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody id="listaUsuarios">
+            <tr id="vazio">
+                <td colspan="4">Nenhum usuário cadastrado nesta demonstração.</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+</main>
+
+<script>
+document.getElementById("formUsuario").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const nome = document.getElementById("nome").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const tipo = document.getElementById("tipo").value;
+    const status = document.getElementById("status").value;
+
+    if (!nome || !email || !tipo) {
+        alert("Preencha todos os campos.");
+        return;
+    }
+
+    const vazio = document.getElementById("vazio");
+    if (vazio) {
+        vazio.remove();
+    }
+
+    const linha = document.createElement("tr");
+
+    [nome, email, tipo].forEach(function(valor) {
+        const celula = document.createElement("td");
+        celula.textContent = valor;
+        linha.appendChild(celula);
+    });
+
+    const celulaStatus = document.createElement("td");
+    const etiqueta = document.createElement("span");
+    etiqueta.className = "status";
+    etiqueta.textContent = status;
+    celulaStatus.appendChild(etiqueta);
+    linha.appendChild(celulaStatus);
+
+    document.getElementById("listaUsuarios").appendChild(linha);
+
+    document.getElementById("formUsuario").reset();
+
+    alert("Usuário adicionado à demonstração!");
+});
+</script>
+
+</body>
+</html>

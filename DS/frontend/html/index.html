@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Essência Nova | Trânsito Inteligente</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f8f6fa;
+      color: #40394a;
+    }
+
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* MENU LATERAL */
+    .sidebar {
+      width: 245px;
+      background: #b99ad9;
+      padding: 30px 20px;
+      color: white;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      margin-bottom: 45px;
+      opacity: 0.9;
+    }
+
+    .menu a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      padding: 14px;
+      margin-bottom: 9px;
+      border-radius: 10px;
+      transition: 0.2s;
+    }
+
+    .menu a:hover,
+    .menu a.active {
+      background: rgba(255,255,255,0.25);
+    }
+
+    /* CONTEÚDO */
+    .main {
+      flex: 1;
+      padding: 30px;
+      min-width: 0;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 35px;
+    }
+
+    .search {
+      width: 55%;
+      max-width: 480px;
+      padding: 13px 17px;
+      border: 1px solid #e7dfed;
+      border-radius: 12px;
+      background: white;
+      outline: none;
+    }
+
+    .status {
+      background: #d9f1df;
+      color: #39734b;
+      padding: 10px 15px;
+      border-radius: 20px;
+      font-size: 13px;
+    }
+
+    .welcome {
+      background: #eee5f6;
+      padding: 28px;
+      border-radius: 18px;
+      margin-bottom: 25px;
+    }
+
+    .welcome h1 {
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    .welcome p {
+      color: #71667d;
+    }
+
+    /* CARTÕES */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 25px;
+    }
+
+    .card {
+      background: white;
+      padding: 23px;
+      border-radius: 16px;
+      box-shadow: 0 3px 15px rgba(70, 50, 90, 0.05);
+    }
+
+    .card small {
+      color: #8b8194;
+      font-size: 13px;
+    }
+
+    .card h2 {
+      margin-top: 14px;
+      font-size: 25px;
+      color: #9575b8;
+    }
+
+    /* PAINÉIS */
+    .panels {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 20px;
+    }
+
+    .panel {
+      background: white;
+      padding: 23px;
+      border-radius: 16px;
+      min-height: 230px;
+      box-shadow: 0 3px 15px rgba(70, 50, 90, 0.05);
+    }
+
+    .panel h3 {
+      margin-bottom: 18px;
+    }
+
+    .map-placeholder {
+      height: 155px;
+      background: #e8f4e9;
+      border: 2px dashed #b6d7bd;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #65866b;
+      padding: 15px;
+    }
+
+    .alert-item {
+      padding: 13px 0;
+      border-bottom: 1px solid #eee9f1;
+      font-size: 14px;
+    }
+
+    .alert-item:last-child {
+      border-bottom: none;
+    }
+
+    .footer {
+      text-align: center;
+      color: #a49aaa;
+      font-size: 12px;
+      margin-top: 35px;
+    }
+
+    @media (max-width: 950px) {
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .panels {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .layout {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+      }
+
+      .subtitle {
+        margin-bottom: 20px;
+      }
+
+      .menu {
+        display: flex;
+        flex-wrap: wrap;
+      }
+
+      .menu a {
+        padding: 10px;
+        font-size: 13px;
+      }
+
+      .main {
+        padding: 18px;
+      }
+
+      .topbar {
+        flex-wrap: wrap;
+      }
+
+      .search {
+        width: 100%;
+        max-width: none;
+      }
+
+      .cards {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="logo">Essência Nova</div>
+      <div class="subtitle">Trânsito Inteligente</div>
+
+      <nav class="menu">
+        <a href="#" class="active">⌂ Início</a>
+        <a href="mapa.html">⌖ Mapa e Rotas</a>
+        <a href="alertas.html">⚠ Alertas</a>
+        <a href="emergencia.html">✚ Emergência</a>
+        <a href="usuarios.html">♙ Usuários</a>
+        <a href="viagens.html">◷ Viagens</a>
+        <a href="#">↪ Sair</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+
+      <header class="topbar">
+
+        <input
+            class="search"
+            id="pesquisaSistema"
+            type="search"
+            placeholder="Pesquisar no sistema..."
+            autocomplete="off"
+        >
+    
+        <div class="status">● Sistema disponível</div>
+    
+    </header>
+
+      <section class="welcome">
+        <h1>Bem-vinda ao Essência Nova!</h1>
+        <p>Seu caminho mais seguro começa aqui.</p>
+      </section>
+
+      <section class="cards">
+
+        <div class="card">
+            <small>Rotas</small>
+            <h2 id="totalRotas">—</h2>
+        </div>
+    
+        <div class="card">
+            <small>Alertas</small>
+            <h2 id="totalAlertas">—</h2>
+        </div>
+    
+        <div class="card">
+            <small>Viagens</small>
+            <h2 id="totalViagens">—</h2>
+        </div>
+    
+        <div class="card">
+            <small>Contatos</small>
+            <h2 id="totalContatos">—</h2>
+        </div>
+    
+    </section>
+
+      <section class="panels">
+
+        <div class="panel">
+          <h3>Mapa e rotas</h3>
+          <div class="map-placeholder">
+            O mapa de trânsito será exibido aqui
+            quando conectarmos o serviço de mapas.
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Central de alertas</h3>
+
+          <div class="alert-item">
+            <strong>Informações de trânsito</strong><br>
+            <small>Os alertas aparecerão aqui.</small>
+          </div>
+
+          <div class="alert-item">
+            <strong>Segurança no percurso</strong><br>
+            <small>Acompanhe informações sobre suas rotas.</small>
+          </div>
+        </div>
+
+      </section>
+
+      <footer class="footer">
+        Essência Nova © 2026 · Mobilidade com segurança
+      </footer>
+
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
