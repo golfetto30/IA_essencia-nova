@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Central de Alertas | Essência Nova</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f8f6fa;
+      color: #40394a;
+    }
+
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 245px;
+      flex-shrink: 0;
+      background: #b99ad9;
+      padding: 30px 20px;
+      color: white;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: bold;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      margin: 5px 0 45px;
+    }
+
+    .menu a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      padding: 14px;
+      margin-bottom: 9px;
+      border-radius: 10px;
+    }
+
+    .menu a:hover,
+    .menu a.active {
+      background: rgba(255,255,255,0.25);
+    }
+
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 30px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .status {
+      background: #d9f1df;
+      color: #39734b;
+      padding: 10px 15px;
+      border-radius: 20px;
+      font-size: 13px;
+    }
+
+    .heading {
+      margin-bottom: 25px;
+    }
+
+    .heading h1 {
+      font-size: 27px;
+      margin-bottom: 8px;
+    }
+
+    .heading p {
+      color: #82778b;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 25px;
+    }
+
+    .card {
+      background: white;
+      padding: 22px;
+      border-radius: 15px;
+      box-shadow: 0 3px 15px rgba(70,50,90,0.05);
+    }
+
+    .card small {
+      color: #8b8194;
+    }
+
+    .card h2 {
+      color: #9575b8;
+      font-size: 27px;
+      margin-top: 12px;
+    }
+
+    .panel {
+      background: white;
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 3px 15px rgba(70,50,90,0.05);
+    }
+
+    .panel h2 {
+      font-size: 19px;
+      margin-bottom: 20px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .filters button {
+      border: 1px solid #e7dfed;
+      background: white;
+      color: #71667d;
+      padding: 10px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    .filters button.active {
+      background: #eee5f6;
+      color: #76549b;
+      border-color: #b99ad9;
+    }
+
+    .alert {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      padding: 18px;
+      border-radius: 12px;
+      margin-bottom: 13px;
+      background: #faf8fc;
+      border-left: 5px solid #b99ad9;
+    }
+
+    .alert h3 {
+      font-size: 15px;
+      margin-bottom: 7px;
+    }
+
+    .alert p {
+      font-size: 13px;
+      color: #82778b;
+    }
+
+    .level {
+      padding: 7px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .high {
+      background: #f8e4e4;
+      color: #a64d4d;
+    }
+
+    .medium {
+      background: #f4ebdd;
+      color: #96713b;
+    }
+
+    .low {
+      background: #d9f1df;
+      color: #39734b;
+    }
+
+    .empty {
+      display: none;
+      color: #82778b;
+      text-align: center;
+      padding: 25px;
+    }
+
+    .footer {
+      text-align: center;
+      color: #a49aaa;
+      font-size: 12px;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 750px) {
+      .layout {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+      }
+
+      .subtitle {
+        margin-bottom: 20px;
+      }
+
+      .menu {
+        display: flex;
+        flex-wrap: wrap;
+      }
+
+      .menu a {
+        padding: 10px;
+      }
+
+      .main {
+        padding: 18px;
+      }
+
+      .summary {
+        grid-template-columns: 1fr;
+      }
+
+      .alert {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="logo">Essência Nova</div>
+      <div class="subtitle">Trânsito Inteligente</div>
+
+      <nav class="menu">
+        <a href="index.html">⌂ Início</a>
+        <a href="mapa.html">⌖ Mapa e Rotas</a>
+        <a href="alertas.html" class="active">⚠ Alertas</a>
+        <a href="emergencia.html">✚ Emergência</a>
+        <a href="usuarios.html">♙ Usuários</a>
+        <a href="viagens.html">◷ Viagens</a>
+        <a href="#">↪ Sair</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+
+      <header class="topbar">
+        <h3>Essência Nova</h3>
+        <div class="status">● Sistema disponível</div>
+      </header>
+
+      <section class="heading">
+        <h1>Central de Alertas</h1>
+        <p>Acompanhe ocorrências e informações importantes do trânsito.</p>
+      </section>
+
+      <section class="summary">
+        <div class="card">
+          <small>Acidentes</small>
+          <h2>—</h2>
+        </div>
+
+        <div class="card">
+          <small>Congestionamentos</small>
+          <h2>—</h2>
+        </div>
+
+        <div class="card">
+          <small>Interdições</small>
+          <h2>—</h2>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 20px;">
+
+          <h2 style="margin: 0;">Ocorrências de trânsito</h2>
+      
+          <button onclick="abrirFormulario()" style="background: #b99ad9; color: white; border: none; padding: 12px 18px; border-radius: 10px; cursor: pointer; font-weight: bold;">
+              + Informar ocorrência
+          </button>
+      
+      </div>
+
+        <div class="filters">
+          <button class="active" onclick="filtrar('todos', this)">Todos</button>
+          <button onclick="filtrar('acidente', this)">Acidentes</button>
+          <button onclick="filtrar('congestionamento', this)">Congestionamentos</button>
+          <button onclick="filtrar('interdicao', this)">Interdições</button>
+        </div>
+        
+        <div id="lista-alertas"></div>
+
+        <div class="empty" id="sem-resultados">
+          Nenhuma ocorrência nesta categoria.
+        </div>
+      </section>
+
+      <!-- FORMULÁRIO DE NOVA OCORRÊNCIA -->
+      <div id="modalOcorrencia" style="display: none; position: fixed; inset: 0; background: rgba(40, 30, 50, 0.5); justify-content: center; align-items: center; z-index: 1000; padding: 20px;">
+
+        <div style="background: white; padding: 30px; border-radius: 18px; width: 100%; max-width: 500px;">
+
+          <h2 style="color: #9575b8; margin-bottom: 20px;">Informar ocorrência</h2>
+
+          <label>Tipo de ocorrência</label>
+
+          <select id="tipoOcorrencia" style="width: 100%; padding: 12px; margin: 8px 0 15px; border: 1px solid #ddd; border-radius: 8px;">
+            <option value="">Selecione</option>
+            <option value="acidente">Acidente</option>
+            <option value="congestionamento">Congestionamento</option>
+            <option value="interdicao">Interdição</option>
+            <option value="perigo">Perigo na pista</option>
+            <option value="obras">Obras</option>
+            <option value="outro">Outro</option>
+          </select>
+
+          <label>Local da ocorrência</label>
+
+          <input type="text" id="localOcorrencia" placeholder="Rua, avenida ou bairro"
+          style="width: 100%; padding: 12px; margin: 8px 0 15px; border: 1px solid #ddd; border-radius: 8px;">
+
+          <label>Descrição</label>
+
+          <textarea id="descricaoOcorrencia" placeholder="Descreva o que está acontecendo..."
+          style="width: 100%; padding: 12px; margin: 8px 0 15px; border: 1px solid #ddd; border-radius: 8px; resize: vertical;"></textarea>
+
+          <label>Nível de atenção</label>
+
+          <select id="nivelOcorrencia" style="width: 100%; padding: 12px; margin: 8px 0 20px; border: 1px solid #ddd; border-radius: 8px;">
+            <option value="baixo">Baixo</option>
+            <option value="medio">Moderado</option>
+            <option value="alto">Alto</option>
+          </select>
+
+          <div style="display: flex; gap: 10px; justify-content: flex-end;">
+
+            <button onclick="fecharFormulario()" style="padding: 12px 18px; border: none; background: #eee; border-radius: 8px; cursor: pointer;">
+              Cancelar
+            </button>
+
+            <button onclick="enviarOcorrencia()" style="padding: 12px 18px; border: none; background: #b99ad9; color: white; border-radius: 8px; cursor: pointer;">
+              Enviar ocorrência
+            </button>
+
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="footer">
+        Essência Nova © 2026 · Mobilidade com segurança
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+
+    let filtroAtual = "todos";
+    
+    // FILTRAR OCORRÊNCIAS
+    function filtrar(tipo, botao) {
+        filtroAtual = tipo;
+    
+        const botoes = document.querySelectorAll(".filters button");
+    
+        botoes.forEach(item => item.classList.remove("active"));
+        botao.classList.add("active");
+    
+        aplicarFiltro();
+    }
+    
+    // APLICAR FILTRO
+    function aplicarFiltro() {
+        const alertas = document.querySelectorAll(".alert");
+        let encontrados = 0;
+    
+        alertas.forEach(alerta => {
+            const mostrar =
+                filtroAtual === "todos" ||
+                alerta.dataset.tipo === filtroAtual;
+    
+            alerta.style.display = mostrar ? "flex" : "none";
+    
+            if (mostrar) encontrados++;
+        });
+    
+        document.getElementById("sem-resultados").style.display =
+            encontrados === 0 ? "block" : "none";
+    }
+    
+    // ABRIR FORMULÁRIO
+    function abrirFormulario() {
+        document.getElementById("modalOcorrencia").style.display = "flex";
+    }
+    
+    // FECHAR FORMULÁRIO
+    function fecharFormulario() {
+        document.getElementById("modalOcorrencia").style.display = "none";
+    }
+    
+    // CARREGAR OCORRÊNCIAS DO BANCO
+    async function carregarOcorrencias() {
+    
+        const lista = document.getElementById("lista-alertas");
+    
+        try {
+    
+            const resposta = await fetch("http://127.0.0.1:8000/ocorrencias");
+    
+            if (!resposta.ok) {
+                throw new Error("Não foi possível carregar as ocorrências.");
+            }
+    
+            const ocorrencias = await resposta.json();
+    
+            lista.innerHTML = "";
+    
+            ocorrencias.forEach(ocorrencia => {
+    
+                const card = document.createElement("div");
+                card.className = "alert";
+                card.dataset.tipo = (ocorrencia.categoria || "").toLowerCase();
+    
+                const conteudo = document.createElement("div");
+    
+                const titulo = document.createElement("h3");
+                titulo.textContent = ocorrencia.titulo || "Ocorrência de trânsito";
+    
+                const descricao = document.createElement("p");
+                descricao.textContent = ocorrencia.descricao || "Sem descrição";
+    
+                const local = document.createElement("p");
+                local.textContent = "📍 " +
+                    (ocorrencia.bairro || ocorrencia.endereco || "Local não informado");
+    
+                const status = document.createElement("span");
+                status.className = "level medium";
+                status.textContent = ocorrencia.status || "Registrada";
+    
+                conteudo.appendChild(titulo);
+                conteudo.appendChild(descricao);
+                conteudo.appendChild(local);
+    
+                card.appendChild(conteudo);
+                card.appendChild(status);
+    
+                lista.appendChild(card);
+            });
+    
+            aplicarFiltro();
+    
+        } catch (erro) {
+    
+            console.error("Erro ao carregar ocorrências:", erro);
+    
+            lista.innerHTML = "";
+    
+            document.getElementById("sem-resultados").style.display = "block";
+            document.getElementById("sem-resultados").textContent =
+                "Não foi possível carregar as ocorrências.";
+        }
+    }
+    
+    // ENVIAR OCORRÊNCIA
+    async function enviarOcorrencia() {
+    
+        const tipo = document.getElementById("tipoOcorrencia").value;
+        const local = document.getElementById("localOcorrencia").value.trim();
+        const descricao = document.getElementById("descricaoOcorrencia").value.trim();
+    
+        if (!tipo || !local || !descricao) {
+            alert("Preencha todos os campos!");
+            return;
+        }
+    
+        const dados = {
+            titulo: tipo.charAt(0).toUpperCase() + tipo.slice(1),
+            descricao: descricao,
+            categoria: tipo,
+            bairro: local,
+            endereco: local,
+            status: "Aberta"
+        };
+    
+        try {
+    
+            const resposta = await fetch("http://127.0.0.1:8000/ocorrencias", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(dados)
+            });
+    
+            if (!resposta.ok) {
+                const erro = await resposta.json();
+                throw new Error(erro.detail || "Erro ao enviar ocorrência.");
+            }
+    
+            alert("Ocorrência enviada com sucesso!");
+    
+            fecharFormulario();
+    
+            document.getElementById("tipoOcorrencia").value = "";
+            document.getElementById("localOcorrencia").value = "";
+            document.getElementById("descricaoOcorrencia").value = "";
+            document.getElementById("nivelOcorrencia").value = "baixo";
+    
+            // ATUALIZAR LISTA AUTOMATICAMENTE
+            await carregarOcorrencias();
+    
+        } catch (erro) {
+    
+            console.error("Erro:", erro);
+            alert("Erro ao enviar ocorrência: " + erro.message);
+        }
+    }
+    
+    // CARREGAR OCORRÊNCIAS AO ABRIR A PÁGINA
+    document.addEventListener("DOMContentLoaded", carregarOcorrencias);
+    
+    </script>
+</body>
+</html>
